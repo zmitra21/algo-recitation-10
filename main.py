@@ -1,3 +1,6 @@
+# Zack Mitra
+
+
 from collections import Counter
 
 def example_graph():
@@ -41,8 +44,20 @@ def edge_contract_seq(vertices, edges):
     # set of super vertices
     new_vertices = set()
     for e in edges:
-        ### TODO: complete
-        pass
+        u, v = e
+        if u not in selected_vertices and v not in selected_vertices:
+            selected_vertices.add(u)
+            selected_vertices.add(v)
+
+            vertex_map[u] = v
+            vertex_map[v] = v
+            new_vertices.add(v)
+
+    for v in vertices:
+        if v not in vertex_map:
+            vertex_map[v] = v
+            new_vertices.add(v)
+
     return new_vertices, vertex_map
 
 def edge_contract_seq_sizes(vertices, edges, sizes):
@@ -58,8 +73,23 @@ def edge_contract_seq_sizes(vertices, edges, sizes):
     vertex_map = {}
     new_vertices = set()
     for e in edges:
-        ### TODO: complete
-        pass
+       u, v = e
+
+       if u not in selected_vertices and v not in selected_vertices:
+            selected_vertices.add(u)
+            selected_vertices.add(v)
+
+            vertex_map[u] = v
+            vertex_map[v] = v
+            new_vertices.add(v)
+
+            sizes[v] += sizes[u]
+
+    for v in vertices:
+        if v not in vertex_map:
+            vertex_map[v] = v
+            new_vertices.add(v)
+
         
     return new_vertices, vertex_map, sizes
 
